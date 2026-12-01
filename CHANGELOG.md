@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+
+- Workday is detected automatically (asks `binary_sensor.workday_sensor` unless another is chosen in the tile options). Without it, the alarms stay Manual and the Workday row is hidden.
+- Daily sync: alarms set to Workday / Non-workday rewrite their days to follow the coming week's workdays.
+
 ## 0.5.0 - 2026-12-01
 - Made Home Assistant Workday sync completely optional: moved the sensor picker to the tile's options (`Workday sensor`),
   with a searchable list of binary sensors and no firmware rebuild required.

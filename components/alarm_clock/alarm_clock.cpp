@@ -755,7 +755,13 @@ void AlarmClock::setup() {
 uint8_t AlarmClock::days(int alarm) const { return parse_days(days_[alarm]->state); }
 
 bool AlarmClock::has_workday() const {
-  return workday_entity_ != nullptr && !workday_entity_->state.empty();
+  return workday_ok_ && !workday_id_().empty();
+}
+
+// The chosen sensor, else the integration's default one: Workday is detected by asking it.
+std::string AlarmClock::workday_id_() const {
+  if (workday_entity_ == nullptr) return "";
+  return workday_entity_->state.empty() ? "binary_sensor.workday_sensor" : workday_entity_->state;
 }
 
 int AlarmClock::workday_mode(int alarm) const {
@@ -820,6 +826,7 @@ void AlarmClock::set_workday_entity_value(const char *entity) {
   workday_synced_at_ = 0;
   workday_retry_at_ = 0;
   workday_denied_ = false;
+  workday_ok_ = false;
   workday_live_day_ = INT32_MIN;
   workday_fallback_days_ = WEEKDAYS;
 }
@@ -870,8 +877,8 @@ bool AlarmClock::matches_day_(int alarm, uint32_t now, int offset) const {
 }
 
 void AlarmClock::sync_workday_(uint32_t now) {
-  if (!has_workday()) return;
-  if (workday_mode(0) == WORKDAY_MANUAL && workday_mode(1) == WORKDAY_MANUAL) return;
+  if (workday_id_().empty()) return;
+  if (workday_ok_ && workday_mode(0) == WORKDAY_MANUAL && workday_mode(1) == WORKDAY_MANUAL) return;
   const tessera::LocalTime t = tessera::local_time(now);
   const int32_t today_civil = civil_days(t.year, t.month, t.day);
   if (workday_base_day_ == INT32_MIN) {
@@ -914,11 +921,17 @@ void AlarmClock::sync_workday_(uint32_t now) {
   }
   if (next_offset < 0) {
     if (!workday_synced_at_) workday_synced_at_ = now;
+    // Daily: the days of each alarm follow the workdays of the coming week.
+    for (int a = 0; a < ALARMS; ++a) {
+      if (workday_mode(a) == WORKDAY_MANUAL) continue;
+      const uint8_t want = effective_days(a, now);
+      if (want != days(a)) set_days(a, want);
+    }
     return;
   }
   JsonDocument request;
   request["ask"] = "call_service:workday.check_date";
-  request["data"]["entity_id"] = workday_entity_->state;
+  request["data"]["entity_id"] = workday_id_();
   request["data"]["check_date"] = iso_date(workday_base_day_ + next_offset);
   const uint32_t id = tessera::send(this, request.as<JsonObjectConst>());
   if (id != 0) {
@@ -941,8 +954,8 @@ void AlarmClock::on_message(JsonObjectConst message) {
     else workday_retry_at_ = tessera::epoch() + 300;
     return;
   }
-  if (offset < 0 || offset >= WORKDAY_SPAN || !has_workday()) return;
-  JsonVariantConst val = message["result"][workday_entity_->state]["workday"];
+  if (offset < 0 || offset >= WORKDAY_SPAN || workday_id_().empty()) return;
+  JsonVariantConst val = message["result"][workday_id_()]["workday"];
   if (val.isNull()) {
     for (JsonPairConst kv : message["result"].as<JsonObjectConst>()) {
       if (!kv.value()["workday"].isNull()) {
@@ -955,6 +968,7 @@ void AlarmClock::on_message(JsonObjectConst message) {
     workday_retry_at_ = tessera::epoch() + 300;
     return;
   }
+  workday_ok_ = true;
   workday_known_ |= static_cast<uint16_t>(1u << offset);
   if (val.as<bool>()) workday_mask_ |= static_cast<uint16_t>(1u << offset);
   else workday_mask_ &= static_cast<uint16_t>(~(1u << offset));
@@ -971,7 +985,7 @@ std::string AlarmClock::days_words(uint8_t days) const {
   if (days == EVERY_DAY) return text("daily");
   if (days == WEEKDAYS) return text("weekdays");
   if (days == WEEKEND) return text("weekend");
-  // A run of three days or more as "Mon–Thu", else the days one by one.
+  // A run of three days or more as "Monâ€“Thu", else the days one by one.
   int first = -1, last = -1, count = 0;
   bool run = true;
   for (int i = 0; i < 7; ++i) {
@@ -981,7 +995,7 @@ std::string AlarmClock::days_words(uint8_t days) const {
     last = i;
     ++count;
   }
-  if (run && count >= 3) return std::string(text(DAY_KEYS[first])) + "–" + text(DAY_KEYS[last]);
+  if (run && count >= 3) return std::string(text(DAY_KEYS[first])) + "â€“" + text(DAY_KEYS[last]);
   std::string s;
   for (int i = 0; i < 7; ++i) {
     if (!(days & (1 << i))) continue;
