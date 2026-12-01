@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 - 2026-12-01
+- Added Brazilian Portuguese translation (`translations/pt.json`).
+- Each alarm can now sync with Home Assistant's Workday sensor (`Manual`, `Workday`, or `Day off`), accounting for
+  weekends and holidays.
+- Added per-alarm next day and time sensors (`sensor.<screen>_alarm_1_next`, `sensor.<screen>_alarm_2_next`) and top
+  bar items (`Next alarm 1`, `Next alarm 2`) that show only while the alarm is enabled.
+
 ## 0.3.0 - 2026-11-14
 - The tile is a night clock: the time in a ring that fills in towards the alarm's sun, how long there is left to
   sleep, purple at night and amber in the last hour. It can take a whole page.

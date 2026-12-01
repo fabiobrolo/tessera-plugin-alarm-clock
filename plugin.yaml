@@ -1,6 +1,9 @@
 # What a screen gets when it takes this plugin: the component, and the entities that hold the alarms and the settings.
 # They are kept on the screen (a restart keeps them) and shown in Home Assistant, so an automation can read and set an
-# alarm: time.<screen>_alarm_1_time, switch.<screen>_alarm_1, text.<screen>_alarm_1_days, and the same for alarm 2.
+# alarm: time.<screen>_alarm_1_time, switch.<screen>_alarm_1, text.<screen>_alarm_1_days, select.<screen>_alarm_1_workday,
+# and the same for alarm 2.
+defaults:
+  WORKDAY: binary_sensor.workday_sensor
 
 datetime:
   - platform: template
@@ -89,8 +92,33 @@ number:
     unit_of_measurement: min
     entity_category: config
 
+# Whether an alarm uses its manual days or follows Home Assistant's Workday sensor (workdays or non-workdays/holidays).
+select:
+  - platform: template
+    id: alarm_clock_workday_1
+    name: "Alarm 1 workday"
+    icon: mdi:calendar-check
+    optimistic: true
+    restore_value: true
+    options:
+      - "Manual"
+      - "Workday"
+      - "Non-workday"
+    initial_option: "Manual"
+  - platform: template
+    id: alarm_clock_workday_2
+    name: "Alarm 2 workday"
+    icon: mdi:calendar-check
+    optimistic: true
+    restore_value: true
+    options:
+      - "Manual"
+      - "Workday"
+      - "Non-workday"
+    initial_option: "Manual"
+
 # For automations: on while an alarm rings (off while it is snoozed): any alarm (also a test), and each alarm on its
-# own. And when the next one goes off.
+# own. And Home Assistant's Workday sensor for today.
 binary_sensor:
   - platform: template
     id: alarm_clock_ringing
@@ -104,14 +132,32 @@ binary_sensor:
     id: alarm_clock_ringing_2
     name: "Alarm 2 ringing"
     icon: mdi:alarm-bell
+  - platform: homeassistant
+    id: alarm_clock_workday_today
+    entity_id: ${WORKDAY}
+    internal: true
 
 # The moment as a text of date and time (ISO 8601, UTC), which Home Assistant reads as a timestamp; empty for none.
+# Plus per-alarm human-readable next day and time sensors (empty when disabled) suitable for page headers.
 text_sensor:
   - platform: template
     id: alarm_clock_next
     name: "Next alarm"
     icon: mdi:alarm
     device_class: timestamp
+  - platform: template
+    id: alarm_clock_next_1
+    name: "Alarm 1 next"
+    icon: mdi:alarm
+  - platform: template
+    id: alarm_clock_next_2
+    name: "Alarm 2 next"
+    icon: mdi:alarm
+  - platform: homeassistant
+    id: alarm_clock_workday_days
+    entity_id: ${WORKDAY}
+    attribute: workdays
+    internal: true
 
 # Keys for Home Assistant: stop or snooze the alarm that rings, or make the screen ring now (a test, or an automation's
 # own reason to wake someone).
@@ -139,6 +185,9 @@ alarm_clock:
   snooze: alarm_clock_snooze
   snooze_minutes: alarm_clock_snooze_minutes
   ring_minutes: alarm_clock_ring_minutes
+  workday_entity: ${WORKDAY}
+  workday_today: alarm_clock_workday_today
+  workday_days: alarm_clock_workday_days
   alarms:
-    - { time: alarm_clock_time_1, enabled: alarm_clock_on_1, days: alarm_clock_days_1, ringing: alarm_clock_ringing_1 }
-    - { time: alarm_clock_time_2, enabled: alarm_clock_on_2, days: alarm_clock_days_2, ringing: alarm_clock_ringing_2 }
+    - { time: alarm_clock_time_1, enabled: alarm_clock_on_1, days: alarm_clock_days_1, ringing: alarm_clock_ringing_1, workday: alarm_clock_workday_1, next: alarm_clock_next_1 }
+    - { time: alarm_clock_time_2, enabled: alarm_clock_on_2, days: alarm_clock_days_2, ringing: alarm_clock_ringing_2, workday: alarm_clock_workday_2, next: alarm_clock_next_2 }

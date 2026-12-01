@@ -15,7 +15,7 @@ with any speaker and any sound you like.
 ## Set up
 
 1. In Tessera, open Plugins, choose **Add with a link** and paste
-   `https://github.com/woldhek/tessera-plugin-alarm-clock`.
+   `https://github.com/fabiobrolo/tessera-plugin-alarm-clock`.
 2. Tick the screen and apply. The screen builds once.
 3. In Layout, place the **Night clock** tile from the library's Plugins group, at any size from 1x1 to 2x2, or as a
    whole page.
@@ -75,9 +75,11 @@ The screen's device gets these entities (`<screen>` is the screen's name):
 | `time.<screen>_alarm_1_time`, `time.<screen>_alarm_2_time` | The alarm's time. Set it with the action `time.set_value`. |
 | `switch.<screen>_alarm_1`, `switch.<screen>_alarm_2` | The alarm on or off. |
 | `text.<screen>_alarm_1_days`, `text.<screen>_alarm_2_days` | Its days: any of `mon,tue,wed,thu,fri,sat,sun` with commas between, or `daily`, `weekdays`, `weekend`. Empty: it rings once. |
+| `select.<screen>_alarm_1_workday`, `select.<screen>_alarm_2_workday` | Sync mode with Home Assistant's Workday sensor: `Manual`, `Workday` (workdays only, skipping holidays), or `Non-workday` (weekends and holidays). |
 | `binary_sensor.<screen>_alarm_ringing` | On while any alarm rings (a test too), off while it is snoozed and when it stops. |
 | `binary_sensor.<screen>_alarm_1_ringing`, `binary_sensor.<screen>_alarm_2_ringing` | The same for each alarm on its own. |
 | `sensor.<screen>_next_alarm` | When the next alarm goes off, as a timestamp. |
+| `sensor.<screen>_alarm_1_next`, `sensor.<screen>_alarm_2_next` | Next day and time of each alarm (e.g. `Tomorrow 07:00`, `Mon 07:00`) while enabled; empty when disabled, for page headers. |
 | `button.<screen>_stop_alarm`, `button.<screen>_snooze_alarm` | Stop or snooze the alarm that rings. |
 | `button.<screen>_ring_alarm` | Make the screen ring now. |
 
