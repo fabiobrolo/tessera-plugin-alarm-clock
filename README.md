@@ -75,7 +75,7 @@ The screen's device gets these entities (`<screen>` is the screen's name):
 | `time.<screen>_alarm_1_time`, `time.<screen>_alarm_2_time` | The alarm's time. Set it with the action `time.set_value`. |
 | `switch.<screen>_alarm_1`, `switch.<screen>_alarm_2` | The alarm on or off. |
 | `text.<screen>_alarm_1_days`, `text.<screen>_alarm_2_days` | Its days: any of `mon,tue,wed,thu,fri,sat,sun` with commas between, or `daily`, `weekdays`, `weekend`. Empty: it rings once. |
-| `select.<screen>_alarm_1_workday`, `select.<screen>_alarm_2_workday` | Sync mode with Home Assistant's Workday sensor: `Manual`, `Workday` (workdays only, skipping holidays), or `Non-workday` (weekends and holidays). |
+| `select.<screen>_alarm_1_workday`, `select.<screen>_alarm_2_workday` | Sync mode with Home Assistant's Workday sensor (optional, chosen in the tile's options): `Manual`, `Workday` (workdays only, skipping holidays), or `Non-workday` (weekends and holidays). |
 | `binary_sensor.<screen>_alarm_ringing` | On while any alarm rings (a test too), off while it is snoozed and when it stops. |
 | `binary_sensor.<screen>_alarm_1_ringing`, `binary_sensor.<screen>_alarm_2_ringing` | The same for each alarm on its own. |
 | `sensor.<screen>_next_alarm` | When the next alarm goes off, as a timestamp. |

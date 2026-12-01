@@ -23,8 +23,6 @@ CONF_SNOOZE = "snooze"
 CONF_SNOOZE_MINUTES = "snooze_minutes"
 CONF_RING_MINUTES = "ring_minutes"
 CONF_WORKDAY_ENTITY = "workday_entity"
-CONF_WORKDAY_TODAY = "workday_today"
-CONF_WORKDAY_DAYS = "workday_days"
 CONF_WORKDAY = "workday"
 CONF_ALARMS = "alarms"
 CONF_TIME = "time"
@@ -64,9 +62,7 @@ CONFIG_SCHEMA = cv.All(
             cv.Required(CONF_SNOOZE): cv.use_id(switch.Switch),
             cv.Required(CONF_SNOOZE_MINUTES): cv.use_id(number.Number),
             cv.Required(CONF_RING_MINUTES): cv.use_id(number.Number),
-            cv.Optional(CONF_WORKDAY_ENTITY, default=""): cv.string,
-            cv.Optional(CONF_WORKDAY_TODAY): cv.use_id(binary_sensor.BinarySensor),
-            cv.Optional(CONF_WORKDAY_DAYS): cv.use_id(text_sensor.TextSensor),
+            cv.Optional(CONF_WORKDAY_ENTITY): cv.use_id(text.Text),
             cv.Required(CONF_ALARMS): cv.All(cv.ensure_list(ALARM_SCHEMA), cv.Length(min=2, max=2)),
             cv.Optional(CONF_SPEAKER): cv.use_id(speaker.Speaker),
             cv.Optional(CONF_SOUND_ON): cv.use_id(switch.Switch),
@@ -85,12 +81,8 @@ async def to_code(config):
     cg.add(var.set_snooze(await cg.get_variable(config[CONF_SNOOZE])))
     cg.add(var.set_snooze_minutes(await cg.get_variable(config[CONF_SNOOZE_MINUTES])))
     cg.add(var.set_ring_minutes(await cg.get_variable(config[CONF_RING_MINUTES])))
-    if config.get(CONF_WORKDAY_ENTITY):
-        cg.add(var.set_workday_entity(config[CONF_WORKDAY_ENTITY]))
-    if CONF_WORKDAY_TODAY in config:
-        cg.add(var.set_workday_today(await cg.get_variable(config[CONF_WORKDAY_TODAY])))
-    if CONF_WORKDAY_DAYS in config:
-        cg.add(var.set_workday_days(await cg.get_variable(config[CONF_WORKDAY_DAYS])))
+    if CONF_WORKDAY_ENTITY in config:
+        cg.add(var.set_workday_entity(await cg.get_variable(config[CONF_WORKDAY_ENTITY])))
     for index, alarm in enumerate(config[CONF_ALARMS]):
         cg.add(
             var.set_alarm(

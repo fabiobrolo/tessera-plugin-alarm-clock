@@ -2,8 +2,6 @@
 # They are kept on the screen (a restart keeps them) and shown in Home Assistant, so an automation can read and set an
 # alarm: time.<screen>_alarm_1_time, switch.<screen>_alarm_1, text.<screen>_alarm_1_days, select.<screen>_alarm_1_workday,
 # and the same for alarm 2.
-defaults:
-  WORKDAY: binary_sensor.workday_sensor
 
 datetime:
   - platform: template
@@ -65,6 +63,16 @@ text:
     restore_value: true
     max_length: 27
     initial_value: "sat,sun"
+  # Optional Home Assistant Workday binary sensor chosen in the tile's options, kept across restarts.
+  - platform: template
+    id: alarm_clock_workday_entity
+    name: "Alarm workday entity"
+    mode: text
+    optimistic: true
+    restore_value: true
+    max_length: 96
+    initial_value: ""
+    internal: true
 
 number:
   - platform: template
@@ -118,7 +126,7 @@ select:
     initial_option: "Manual"
 
 # For automations: on while an alarm rings (off while it is snoozed): any alarm (also a test), and each alarm on its
-# own. And Home Assistant's Workday sensor for today.
+# own.
 binary_sensor:
   - platform: template
     id: alarm_clock_ringing
@@ -132,10 +140,6 @@ binary_sensor:
     id: alarm_clock_ringing_2
     name: "Alarm 2 ringing"
     icon: mdi:alarm-bell
-  - platform: homeassistant
-    id: alarm_clock_workday_today
-    entity_id: ${WORKDAY}
-    internal: true
 
 # The moment as a text of date and time (ISO 8601, UTC), which Home Assistant reads as a timestamp; empty for none.
 # Plus per-alarm human-readable next day and time sensors (empty when disabled) suitable for page headers.
@@ -153,11 +157,6 @@ text_sensor:
     id: alarm_clock_next_2
     name: "Alarm 2 next"
     icon: mdi:alarm
-  - platform: homeassistant
-    id: alarm_clock_workday_days
-    entity_id: ${WORKDAY}
-    attribute: workdays
-    internal: true
 
 # Keys for Home Assistant: stop or snooze the alarm that rings, or make the screen ring now (a test, or an automation's
 # own reason to wake someone).
@@ -185,9 +184,7 @@ alarm_clock:
   snooze: alarm_clock_snooze
   snooze_minutes: alarm_clock_snooze_minutes
   ring_minutes: alarm_clock_ring_minutes
-  workday_entity: ${WORKDAY}
-  workday_today: alarm_clock_workday_today
-  workday_days: alarm_clock_workday_days
+  workday_entity: alarm_clock_workday_entity
   alarms:
     - { time: alarm_clock_time_1, enabled: alarm_clock_on_1, days: alarm_clock_days_1, ringing: alarm_clock_ringing_1, workday: alarm_clock_workday_1, next: alarm_clock_next_1 }
     - { time: alarm_clock_time_2, enabled: alarm_clock_on_2, days: alarm_clock_days_2, ringing: alarm_clock_ringing_2, workday: alarm_clock_workday_2, next: alarm_clock_next_2 }

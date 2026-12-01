@@ -51,9 +51,7 @@ class AlarmClock : public Component, public tessera::Plugin {
   void set_snooze(switch_::Switch *s) { snooze_switch_ = s; }
   void set_snooze_minutes(number::Number *n) { snooze_minutes_ = n; }
   void set_ring_minutes(number::Number *n) { ring_minutes_ = n; }
-  void set_workday_entity(const char *entity) { workday_entity_ = entity != nullptr ? entity : ""; }
-  void set_workday_today(binary_sensor::BinarySensor *s) { workday_today_ = s; }
-  void set_workday_days(text_sensor::TextSensor *s) { workday_days_ = s; }
+  void set_workday_entity(text::Text *entity) { workday_entity_ = entity; }
   void set_alarm(int index, datetime::TimeEntity *time, switch_::Switch *enabled, text::Text *days,
                  binary_sensor::BinarySensor *ringing) {
     if (index < 0 || index >= ALARMS) return;
@@ -76,12 +74,15 @@ class AlarmClock : public Component, public tessera::Plugin {
   int minute(int alarm) const { return time_[alarm]->minute; }
   bool enabled(int alarm) const { return enabled_[alarm]->state; }
   uint8_t days(int alarm) const;
+  bool has_workday() const;
   int workday_mode(int alarm) const;
   uint8_t effective_days(int alarm, uint32_t now) const;
   void set_time(int alarm, int hour, int minute);
   void set_enabled(int alarm, bool on);
   void set_days(int alarm, uint8_t days);
   void set_workday_mode(int alarm, int mode);
+  void set_workday_entity_value(const char *entity);
+  void update_workday_live(const char *state, uint8_t fallback_days);
 
   // What goes on now. ring_alarm(): the alarm that rings or is snoozed, -1 for a test.
   bool ringing() const { return ringing_; }
@@ -133,9 +134,7 @@ class AlarmClock : public Component, public tessera::Plugin {
   text_sensor::TextSensor *next_sensor_{};
   switch_::Switch *snooze_switch_{};
   number::Number *snooze_minutes_{}, *ring_minutes_{};
-  const char *workday_entity_ = "";
-  binary_sensor::BinarySensor *workday_today_{};
-  text_sensor::TextSensor *workday_days_{};
+  text::Text *workday_entity_{};
 
   bool ringing_ = false, published_ = false;
   int ring_alarm_ = -1;
@@ -160,8 +159,9 @@ class AlarmClock : public Component, public tessera::Plugin {
   uint32_t workday_synced_at_ = 0;
   uint32_t workday_retry_at_ = 0;
   bool workday_denied_ = false;
-  bool workday_today_last_ = false;
-  bool workday_today_had_ = false;
+  int32_t workday_live_day_ = INT32_MIN;
+  bool workday_live_today_ = false;
+  uint8_t workday_fallback_days_ = WEEKDAYS;
 #ifdef USE_SPEAKER
   tessera::Sound sound_;
   tessera::SoundPlayer sounds_;

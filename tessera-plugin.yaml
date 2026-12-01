@@ -3,9 +3,9 @@
 # an entity of the screen too, so Home Assistant can read and set it, and act when it rings (any speaker, any sound).
 # Every name, label and hint below is a key into translations/<language>.json, part "app".
 id: alarm_clock
-version: 0.4.1
-# 0.25: the night clock can take a whole page (sizes: full). Tessera's dev branch until its next release.
-api: "0.25"
+version: 0.5.0
+# 0.26: tile entity option with `matches` so the Workday sensor is optional and selectable from a list.
+api: "0.26"
 icon: alarm
 maintainer: fabiobrolo
 license: MIT
@@ -18,11 +18,7 @@ boards: any
 flash_kb: 32
 
 permissions:
-  read_entities: ["{workday}"]
   ha_commands: ["call_service:workday.check_date"]
-
-inputs:
-  - { id: workday, kind: entity, domains: [binary_sensor], scope: screen, label: input_workday, hint: input_workday_hint }
 
 tiles:
   # A night clock: the time now in a ring that fills in the twelve hours before the next alarm, with how long there is
@@ -33,6 +29,14 @@ tiles:
     sizes: { min: 1x1, max: 2x2, full: true }
     memory: 2200
     example: tile_example
+    options:
+      - id: workday
+        kind: entity
+        domains: [binary_sensor]
+        attributes: [workdays]
+        matches: [workday, workday_sensor]
+        label: opt_workday
+        hint: opt_workday_hint
 
 cards:
   - { id: alarm, name: card_name }

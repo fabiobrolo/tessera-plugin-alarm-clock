@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 - 2026-12-01
+- Made Home Assistant Workday sync completely optional: moved the sensor picker to the tile's options (`Workday sensor`),
+  with a searchable list of binary sensors and no firmware rebuild required.
+- When no Workday sensor is selected, the Workday controls stay hidden on the alarm card and no Workday queries are made.
+
 ## 0.4.1 - 2026-12-01
 - Changed the Workday input scope to per-screen so Tessera shows a dropdown list of Home Assistant binary sensors.
 - Always use the localized plugin name ("Despertador" in pt-BR) as the card and settings title on the screen.
