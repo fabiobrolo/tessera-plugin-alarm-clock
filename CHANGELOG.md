@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+
+- The Workday row in the plugin's settings now shows and changes the chosen mode even while Workday is not detected yet.
+
 ## 0.6.0
 
 - Workday is detected automatically (asks `binary_sensor.workday_sensor` unless another is chosen in the tile options). Without it, the alarms stay Manual and the Workday row is hidden.

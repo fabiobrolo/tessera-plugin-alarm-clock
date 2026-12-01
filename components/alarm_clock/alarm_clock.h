@@ -123,6 +123,7 @@ class AlarmClock : public Component, public tessera::Plugin {
   bool matches_day_(int alarm, uint32_t now, int offset) const;
   void sync_workday_(uint32_t now);
   std::string workday_id_() const;
+  int workday_selected_(int alarm) const;
   bool workday_ok_ = false;  // a workday.check_date answered: the integration exists
   tessera::BarItem bar_item_(int alarm) const;
 

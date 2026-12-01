@@ -764,6 +764,13 @@ std::string AlarmClock::workday_id_() const {
   return workday_entity_->state.empty() ? "binary_sensor.workday_sensor" : workday_entity_->state;
 }
 
+// What the select says, even before Workday is detected (the settings row must show what a tap chose).
+int AlarmClock::workday_selected_(int alarm) const {
+  if (alarm < 0 || alarm >= ALARMS || workday_[alarm] == nullptr) return WORKDAY_MANUAL;
+  const int idx = static_cast<int>(workday_[alarm]->active_index().value_or(0));
+  return idx >= WORKDAY_MANUAL && idx <= WORKDAY_OFF ? idx : WORKDAY_MANUAL;
+}
+
 int AlarmClock::workday_mode(int alarm) const {
   if (!has_workday() || alarm < 0 || alarm >= ALARMS || workday_[alarm] == nullptr) return WORKDAY_MANUAL;
   const int idx = static_cast<int>(workday_[alarm]->active_index().value_or(0));
@@ -1226,10 +1233,10 @@ bool AlarmClock::settings(tessera::SettingsPage &page) {
               [this](int v) { auto call = ring_minutes_->make_call(); call.set_value(v); call.perform(); });
   const std::vector<std::string> wd_options = {text("workday_manual"), text("workday_on"), text("workday_off")};
   if (workday_[0] != nullptr)
-    page.choice(text("set_workday_1"), wd_options, [this] { return workday_mode(0); },
+    page.choice(text("set_workday_1"), wd_options, [this] { return workday_selected_(0); },
                 [this](int v) { set_workday_mode(0, v); });
   if (workday_[1] != nullptr)
-    page.choice(text("set_workday_2"), wd_options, [this] { return workday_mode(1); },
+    page.choice(text("set_workday_2"), wd_options, [this] { return workday_selected_(1); },
                 [this](int v) { set_workday_mode(1, v); });
 #ifdef USE_SPEAKER
   if (sound_on_ != nullptr)
