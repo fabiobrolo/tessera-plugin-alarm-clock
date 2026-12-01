@@ -3,6 +3,7 @@
     "name": "Português (Brasil)"
   },
   "screen": {
+    "name": "Despertador",
     "today": "Hoje",
     "no_alarm": "Sem alarme",
     "alarm_n": "Alarme {n}",
@@ -58,7 +59,7 @@
   "app": {
     "name": "Despertador",
     "summary": "Um relógio noturno que mostra quanto tempo resta para dormir e dois alarmes configurados na própria tela.",
-    "tile_name": "Relógio noturno",
+    "tile_name": "Despertador",
     "tile_example": "8 h 20 min de sono",
     "card_name": "Despertador",
     "bar_alarm_1": "Próximo alarme 1",

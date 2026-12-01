@@ -3,6 +3,7 @@
     "name": "English"
   },
   "screen": {
+    "name": "Alarm clock",
     "today": "Today",
     "no_alarm": "No alarm",
     "alarm_n": "Alarm {n}",

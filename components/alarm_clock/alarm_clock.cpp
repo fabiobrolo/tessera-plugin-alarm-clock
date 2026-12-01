@@ -413,7 +413,7 @@ class NightTile : public tessera::Tile {
   }
 
   void on_theme() override { on_tick(tessera::epoch()); }
-  void on_tap() override { tessera::open_card(plugin_->plugin_id(), "alarm", "", tile_); }
+  void on_tap() override { tessera::open_card(plugin_->plugin_id(), "alarm", "", tile_, plugin_->text("name")); }
 
  private:
   AlarmClock *plugin_;
@@ -908,7 +908,7 @@ void AlarmClock::on_message(JsonObjectConst message) {
   workday_known_ |= static_cast<uint16_t>(1u << offset);
   if (val.as<bool>()) workday_mask_ |= static_cast<uint16_t>(1u << offset);
   else workday_mask_ &= static_cast<uint16_t>(~(1u << offset));
-  tessera::refresh();
+  if (workday_known_ == static_cast<uint16_t>((1u << WORKDAY_SPAN) - 1u)) tessera::refresh();
 }
 
 bool AlarmClock::twelve_hours() const {
@@ -1151,6 +1151,7 @@ void AlarmClock::dismissed() {
 }
 
 bool AlarmClock::settings(tessera::SettingsPage &page) {
+  page.title = text("name");
   page.icon = "\U000F0020";
   page.card(text("set_open"), "\U000F0020", "alarm");
   page.toggle(text("set_snooze"), [this] { return snooze_on(); },

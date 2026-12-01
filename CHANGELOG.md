@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 - 2026-12-01
+- Changed the Workday input scope to per-screen so Tessera shows a dropdown list of Home Assistant binary sensors.
+- Always use the localized plugin name ("Despertador" in pt-BR) as the card and settings title on the screen.
+- Refresh the screen once after Workday sync completes instead of on every individual date check.
+
 ## 0.4.0 - 2026-12-01
 - Added Brazilian Portuguese translation (`translations/pt.json`).
 - Each alarm can now sync with Home Assistant's Workday sensor (`Manual`, `Workday`, or `Day off`), accounting for

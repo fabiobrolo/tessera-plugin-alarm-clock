@@ -3,6 +3,7 @@
     "name": "Nederlands"
   },
   "screen": {
+    "name": "Wekker",
     "today": "Vandaag",
     "no_alarm": "Geen wekker",
     "alarm_n": "Wekker {n}",

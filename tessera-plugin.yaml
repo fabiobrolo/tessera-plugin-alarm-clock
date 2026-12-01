@@ -3,7 +3,7 @@
 # an entity of the screen too, so Home Assistant can read and set it, and act when it rings (any speaker, any sound).
 # Every name, label and hint below is a key into translations/<language>.json, part "app".
 id: alarm_clock
-version: 0.4.0
+version: 0.4.1
 # 0.25: the night clock can take a whole page (sizes: full). Tessera's dev branch until its next release.
 api: "0.25"
 icon: alarm
@@ -22,7 +22,7 @@ permissions:
   ha_commands: ["call_service:workday.check_date"]
 
 inputs:
-  - { id: workday, kind: entity, domains: [binary_sensor], scope: all, label: input_workday, hint: input_workday_hint }
+  - { id: workday, kind: entity, domains: [binary_sensor], scope: screen, label: input_workday, hint: input_workday_hint }
 
 tiles:
   # A night clock: the time now in a ring that fills in the twelve hours before the next alarm, with how long there is
