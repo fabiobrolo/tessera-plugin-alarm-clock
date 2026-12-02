@@ -26,6 +26,8 @@
     "set_test": "Testar alarme",
     "set_workday_1": "Workday do alarme 1",
     "set_workday_2": "Workday do alarme 2",
+    "set_sync_workday": "Sincronizar Workday",
+    "syncing": "Sincronizando",
     "testing": "Tocando",
     "unit_min": " min",
     "once": "Uma vez",
@@ -80,6 +82,8 @@
     "setting_workday_1": "Workday do alarme 1",
     "setting_workday_2": "Workday do alarme 2",
     "setting_workday_hint": "Manual usa os dias escolhidos; Dia útil ou Não útil segue o sensor Workday do Home Assistant.",
+    "setting_sync_workday": "Sincronizar Workday",
+    "setting_sync_workday_hint": "Atualiza agora os dias da semana a partir do sensor Workday do Home Assistant.",
     "setting_test": "Testar alarme",
     "setting_test_hint": "Faz a tela tocar agora, como um alarme."
   }

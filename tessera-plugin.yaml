@@ -3,7 +3,7 @@
 # an entity of the screen too, so Home Assistant can read and set it, and act when it rings (any speaker, any sound).
 # Every name, label and hint below is a key into translations/<language>.json, part "app".
 id: alarm_clock
-version: 0.6.1
+version: 0.3.1
 # 0.26: tile entity option with `matches` so the Workday sensor is optional and selectable from a list.
 api: "0.26"
 icon: alarm
@@ -58,4 +58,5 @@ settings:
   - { key: alarm_sound, label: setting_sound, hint: setting_sound_hint }
   - { key: alarm_1_workday, label: setting_workday_1, hint: setting_workday_hint }
   - { key: alarm_2_workday, label: setting_workday_2, hint: setting_workday_hint }
+  - { key: sync_workday, label: setting_sync_workday, hint: setting_sync_workday_hint }
   - { key: ring_alarm, label: setting_test, hint: setting_test_hint }

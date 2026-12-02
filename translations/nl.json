@@ -26,6 +26,8 @@
     "set_test": "Wekker testen",
     "set_workday_1": "Wekker 1 werkdag",
     "set_workday_2": "Wekker 2 werkdag",
+    "set_sync_workday": "Workday synchroniseren",
+    "syncing": "Synchroniseren",
     "testing": "Gaat af",
     "unit_min": " min",
     "once": "Eenmalig",
@@ -80,6 +82,8 @@
     "setting_workday_1": "Wekker 1 werkdag-sync",
     "setting_workday_2": "Wekker 2 werkdag-sync",
     "setting_workday_hint": "Handmatig gebruikt de gekozen dagen; Werkdag of Vrije dag volgt de Workday-sensor van Home Assistant.",
+    "setting_sync_workday": "Workday synchroniseren",
+    "setting_sync_workday_hint": "Werkt nu de dagen van de week bij vanaf de Workday-sensor in Home Assistant.",
     "setting_test": "Wekker testen",
     "setting_test_hint": "Laat het scherm nu afgaan, zoals een wekker doet."
   }

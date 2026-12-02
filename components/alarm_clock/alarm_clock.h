@@ -83,6 +83,8 @@ class AlarmClock : public Component, public tessera::Plugin {
   void set_workday_mode(int alarm, int mode);
   void set_workday_entity_value(const char *entity);
   void update_workday_live(const char *state, uint8_t fallback_days);
+  void sync_workday_now();
+  bool workday_syncing() const { return workday_asked_ != 0 || workday_manual_sync_; }
 
   // What goes on now. ring_alarm(): the alarm that rings or is snoozed, -1 for a test.
   bool ringing() const { return ringing_; }
@@ -122,6 +124,7 @@ class AlarmClock : public Component, public tessera::Plugin {
   bool is_workday_(uint32_t now, int offset) const;
   bool matches_day_(int alarm, uint32_t now, int offset) const;
   void sync_workday_(uint32_t now);
+  void apply_workday_days_(uint32_t now);
   std::string workday_id_() const;
   int workday_selected_(int alarm) const;
   bool workday_ok_ = false;  // a workday.check_date answered: the integration exists
@@ -158,10 +161,13 @@ class AlarmClock : public Component, public tessera::Plugin {
   uint16_t workday_known_ = 0;
   uint32_t workday_asked_ = 0;
   int8_t workday_asked_offset_ = -1;
+  int8_t workday_sync_next_ = 0;
   uint32_t workday_asked_at_ = 0;
   uint32_t workday_synced_at_ = 0;
   uint32_t workday_retry_at_ = 0;
   bool workday_denied_ = false;
+  bool workday_manual_sync_ = false;
+  bool workday_probe_failed_ = false;
   int32_t workday_live_day_ = INT32_MIN;
   bool workday_live_today_ = false;
   uint8_t workday_fallback_days_ = WEEKDAYS;

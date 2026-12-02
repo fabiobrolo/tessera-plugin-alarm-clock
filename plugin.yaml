@@ -176,6 +176,11 @@ button:
     icon: mdi:alarm-bell
     on_press:
       - lambda: id(alarm_clock_plugin).ring_now();
+  - platform: template
+    name: "Sync workday"
+    icon: mdi:refresh-auto
+    on_press:
+      - lambda: id(alarm_clock_plugin).sync_workday_now();
 
 alarm_clock:
   id: alarm_clock_plugin
